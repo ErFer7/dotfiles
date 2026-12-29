@@ -11,6 +11,8 @@ ICON_OTHER = "•"
 COLOR_FOCUSED = "#7aa2f7"
 COLOR_UNFOCUSED = "#565f89"
 
+OUTPUT_ORDER = {"HDMI-A-2": "0", "HDMI-A-1": "1"}
+
 
 class State:
     __slots__ = ("workspaces", "windows")
@@ -123,7 +125,10 @@ def window_sort_key(window: dict) -> tuple:
 
 
 def workspace_sort_key(workspace: dict) -> tuple:
-    return (workspace.get("output") or "", workspace.get("idx", 0))
+    output = workspace.get("output") or ""
+    output_order = OUTPUT_ORDER.get(output) or output
+
+    return (output_order, workspace.get("idx", 0))
 
 
 def render(state: State) -> str:

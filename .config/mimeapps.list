@@ -15,3 +15,5 @@ image/png=nsxiv.desktop;
 text/markdown=nvim.desktop;
 text/plain=nvim.desktop;
 text/x-csrc=nvim.desktop;
+x-scheme-handler/discord=vesktop.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
